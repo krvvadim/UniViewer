@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:UniViewer.Presentation.ViewModels"
+             x:Class="UniViewer.Presentation.Views.DjvuViewerPage"
+             x:DataType="vm:DjvuViewerViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="True"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding CloseCommand}"
+                     IconImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconClose}, Color={AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}}" />
+    </ContentPage.ToolbarItems>
+
+    <HybridWebView x:Name="WebView"
+                   HybridRoot="djvu-viewer"
+                   DefaultFile="index.html"
+                   RawMessageReceived="OnRawMessageReceived" />
+</ContentPage>

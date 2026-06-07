@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:strings="clr-namespace:UniViewer.Presentation.Resources.Strings"
+             xmlns:vm="clr-namespace:UniViewer.Presentation.ViewModels"
+             x:Class="UniViewer.Presentation.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="{x:Static strings:AppResources.SettingsTitle}">
+
+    <ContentPage.Resources>
+        <toolkit:IsNotNullConverter x:Key="IsNotNull" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+
+            <!-- Theme -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="{StaticResource IconLightMode}"
+                               FontFamily="MaterialIcons"
+                               FontSize="22"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{x:Static strings:AppResources.Appearance}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}" />
+                    </Grid>
+                    <Picker ItemsSource="{Binding ThemeOptions}"
+                            SelectedItem="{Binding SelectedTheme}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Language -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="{StaticResource IconLanguage}"
+                               FontFamily="MaterialIcons"
+                               FontSize="22"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{x:Static strings:AppResources.Language}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}" />
+                    </Grid>
+                    <Picker ItemsSource="{Binding LanguageOptions}"
+                            SelectedItem="{Binding SelectedLanguage}"
+                            ItemDisplayBinding="{Binding DisplayName}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Cache -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="{StaticResource IconStorage}"
+                               FontFamily="MaterialIcons"
+                               FontSize="22"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{x:Static strings:AppResources.Storage}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}" />
+                    </Grid>
+                    <Button Text="{x:Static strings:AppResources.ClearCache}"
+                            Command="{Binding ClearCacheCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={toolkit:InvertedBoolConverter}}"
+                            ImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconCached}, Color={StaticResource OnPrimary}, Size=18}"
+                            ContentLayout="Left,8"
+                            HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- History -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="{StaticResource IconHistory}"
+                               FontFamily="MaterialIcons"
+                               FontSize="22"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{x:Static strings:AppResources.HistoryTitle}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               VerticalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}" />
+                    </Grid>
+                    <Button Text="{x:Static strings:AppResources.ClearHistory}"
+                            Command="{Binding ClearHistoryCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={toolkit:InvertedBoolConverter}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Error}, Dark={StaticResource ErrorDark}}"
+                            TextColor="{AppThemeBinding Light={StaticResource OnError}, Dark={StaticResource OnErrorDark}}"
+                            ImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconDelete}, Color=White, Size=18}"
+                            ContentLayout="Left,8"
+                            HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource IsNotNull}}"
+                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                   FontSize="14"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

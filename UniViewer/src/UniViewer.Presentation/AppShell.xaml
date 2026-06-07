@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="UniViewer.Presentation.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:UniViewer.Presentation.Views"
+    xmlns:strings="clr-namespace:UniViewer.Presentation.Resources.Strings"
+    Title="UniViewer"
+    Shell.NavBarHasShadow="False">
+
+    <TabBar>
+        <ShellContent
+            Title="{x:Static strings:AppResources.HomeTitle}"
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="Home">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons"
+                                 Glyph="{StaticResource IconHome}"
+                                 Color="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.HistoryTitle}"
+            ContentTemplate="{DataTemplate views:HistoryPage}"
+            Route="History">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons"
+                                 Glyph="{StaticResource IconHistory}"
+                                 Color="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.FoldersTitle}"
+            ContentTemplate="{DataTemplate views:ProjectFoldersPage}"
+            Route="Folders">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons"
+                                 Glyph="{StaticResource IconFolder}"
+                                 Color="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.SettingsTitle}"
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsTab">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons"
+                                 Glyph="{StaticResource IconSettings}"
+                                 Color="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+
+</Shell>

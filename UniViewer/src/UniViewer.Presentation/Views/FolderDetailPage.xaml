@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:strings="clr-namespace:UniViewer.Presentation.Resources.Strings"
+             xmlns:vm="clr-namespace:UniViewer.Presentation.ViewModels"
+             xmlns:domain="clr-namespace:UniViewer.Domain.Entities;assembly=UniViewer.Domain"
+             xmlns:controls="clr-namespace:UniViewer.Presentation.Controls"
+             x:Class="UniViewer.Presentation.Views.FolderDetailPage"
+             x:DataType="vm:FolderDetailViewModel"
+             Title="{Binding FolderName}"
+             Shell.NavBarIsVisible="True">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding RenameCommand}"
+                     IconImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconEdit}, Color={AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}}" />
+        <ToolbarItem Command="{Binding AddFilesCommand}"
+                     IconImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconAdd}, Color={AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}}" />
+        <ToolbarItem Command="{Binding DeleteCommand}"
+                     IconImageSource="{FontImageSource FontFamily=MaterialIcons, Glyph={StaticResource IconDelete}, Color={AppThemeBinding Light={StaticResource Error}, Dark={StaticResource ErrorDark}}}" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <toolkit:IsNotNullConverter x:Key="IsNotNull" />
+    </ContentPage.Resources>
+
+    <Grid>
+      <Grid RowDefinitions="Auto,*">
+
+        <Label Grid.Row="0"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding ErrorMessage, Converter={StaticResource IsNotNull}}"
+               TextColor="{AppThemeBinding Light={StaticResource Error}, Dark={StaticResource ErrorDark}}"
+               Margin="20,8"
+               FontSize="13" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Files}">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Padding="32,80,32,32"
+                                     Spacing="12">
+                    <Label Text="{StaticResource IconFolder}"
+                           FontFamily="MaterialIcons"
+                           FontSize="72"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource OutlineVariant}, Dark={StaticResource OutlineVariantDark}}" />
+                    <Label Text="{x:Static strings:AppResources.NoFilesInFolder}"
+                           FontSize="16"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="domain:HistoryEntry">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="{x:Static strings:AppResources.RemoveFromFolder}"
+                                           BackgroundColor="{StaticResource Primary}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FolderDetailViewModel}}, Path=RemoveFromFolderCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Style="{StaticResource CardBorder}" Margin="20,4">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FolderDetailViewModel}}, Path=OpenFileCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                                <Border Grid.Column="0"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainer}, Dark={StaticResource PrimaryContainerDark}}"
+                                        StrokeThickness="0"
+                                        HeightRequest="44"
+                                        WidthRequest="44">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding FileType, Converter={StaticResource FileTypeIcon}}"
+                                           FontFamily="MaterialIcons"
+                                           FontSize="22"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalTextAlignment="Center"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainer}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding FileName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurfaceDark}}" />
+                                    <Label FontSize="12"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariant}, Dark={StaticResource OnSurfaceVariantDark}}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding FileType, Converter={StaticResource FileTypeName}}" />
+                                                <Span Text="  •  " />
+                                                <Span Text="{Binding OpenedAt, StringFormat='{0:dd.MM.yyyy HH:mm}'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+      </Grid>
+
+      <controls:LoadingOverlay IsVisible="{Binding IsOpeningFile}"
+                               FileName="{Binding BusyFileName}" />
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="HomeTitle" xml:space="preserve"><value>Головна</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Історія</value></data>
+  <data name="FoldersTitle" xml:space="preserve"><value>Папки</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Відкрити файл</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>Файлів ще немає</value></data>
+  <data name="RecentFiles" xml:space="preserve"><value>Останні файли</value></data>
+  <data name="LoadingFile" xml:space="preserve"><value>Завантаження файлу…</value></data>
+  <data name="ConvertingToPdf" xml:space="preserve"><value>Конвертуємо у PDF, зачекайте…</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Системна</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>Англійська</value></data>
+  <data name="LanguageUkrainian" xml:space="preserve"><value>Українська</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Сталася непередбачена помилка</value></data>
+  <data name="UnsupportedFileType" xml:space="preserve"><value>Цей тип файлу не підтримується</value></data>
+  <data name="FileCorrupted" xml:space="preserve"><value>Файл пошкоджений або не є підтримуваним форматом</value></data>
+  <data name="PickFileTitle" xml:space="preserve"><value>Оберіть файл для перегляду</value></data>
+  <data name="Share" xml:space="preserve"><value>Поділитися</value></data>
+  <data name="Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Rename" xml:space="preserve"><value>Перейменувати</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Підтвердити</value></data>
+  <data name="NewFolder" xml:space="preserve"><value>Нова папка</value></data>
+  <data name="FolderName" xml:space="preserve"><value>Назва папки</value></data>
+  <data name="EnterFolderName" xml:space="preserve"><value>Введіть назву папки</value></data>
+  <data name="NoFoldersYet" xml:space="preserve"><value>Папок ще немає</value></data>
+  <data name="NoFilesInFolder" xml:space="preserve"><value>У цій папці немає файлів</value></data>
+  <data name="ClearCache" xml:space="preserve"><value>Очистити кеш</value></data>
+  <data name="ClearHistory" xml:space="preserve"><value>Очистити історію</value></data>
+  <data name="ClearHistoryConfirm" xml:space="preserve"><value>Очистити всю історію? Цю дію не можна скасувати.</value></data>
+  <data name="CacheCleared" xml:space="preserve"><value>Кеш очищено</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Системна</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Світла</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Темна</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>Системна</value></data>
+  <data name="LangUkrainian" xml:space="preserve"><value>Українська</value></data>
+  <data name="LangEnglish" xml:space="preserve"><value>Англійська</value></data>
+  <data name="Storage" xml:space="preserve"><value>Сховище</value></data>
+  <data name="CacheSize" xml:space="preserve"><value>Розмір кешу</value></data>
+  <data name="AboutApp" xml:space="preserve"><value>Про застосунок</value></data>
+  <data name="Version" xml:space="preserve"><value>Версія</value></data>
+  <data name="Favorite" xml:space="preserve"><value>Вибране</value></data>
+  <data name="RemoveFromFolder" xml:space="preserve"><value>Вилучити з папки</value></data>
+  <data name="ArchiveContents" xml:space="preserve"><value>Вміст архіву</value></data>
+  <data name="Filter" xml:space="preserve"><value>Фільтр</value></data>
+  <data name="AllTime" xml:space="preserve"><value>За весь час</value></data>
+  <data name="Today" xml:space="preserve"><value>Сьогодні</value></data>
+  <data name="ThisWeek" xml:space="preserve"><value>Цього тижня</value></data>
+  <data name="ThisMonth" xml:space="preserve"><value>Цього місяця</value></data>
+  <data name="Search" xml:space="preserve"><value>Пошук</value></data>
+  <data name="DeleteFolderConfirm" xml:space="preserve"><value>Видалити папку? Файли видалені не будуть.</value></data>
+  <data name="MoveToFolder" xml:space="preserve"><value>У папку…</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Оберіть папку</value></data>
+  <data name="NoFolder" xml:space="preserve"><value>Без папки</value></data>
+  <data name="NoFoldersExistHint" xml:space="preserve"><value>Папок ще немає. Створіть папку у вкладці «Папки».</value></data>
+  <data name="AddFiles" xml:space="preserve"><value>Додати файли</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Оберіть файл</value></data>
+  <data name="NoFilesAvailable" xml:space="preserve"><value>Немає доступних файлів для додавання</value></data>
+  <data name="FilterByType" xml:space="preserve"><value>Тип файлу</value></data>
+  <data name="CategoryAll" xml:space="preserve"><value>Усі типи</value></data>
+  <data name="CategoryDocuments" xml:space="preserve"><value>Документи</value></data>
+  <data name="CategorySpreadsheets" xml:space="preserve"><value>Таблиці</value></data>
+  <data name="CategoryPresentations" xml:space="preserve"><value>Презентації</value></data>
+  <data name="CategoryTextAndCode" xml:space="preserve"><value>Текст та код</value></data>
+  <data name="CategoryImages" xml:space="preserve"><value>Зображення</value></data>
+  <data name="CategoryFonts" xml:space="preserve"><value>Шрифти</value></data>
+  <data name="CategoryArchives" xml:space="preserve"><value>Архіви</value></data>
+  <data name="ExpandAll" xml:space="preserve"><value>Розгорнути все</value></data>
+  <data name="CollapseAll" xml:space="preserve"><value>Згорнути все</value></data>
+  <data name="ViewHtmlAsPage" xml:space="preserve"><value>Показати як веб-сторінку</value></data>
+  <data name="ViewHtmlAsCode" xml:space="preserve"><value>Показати як код</value></data>
+</root>

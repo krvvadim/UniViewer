@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Material Icons Outlined glyphs (codepoints) -->
+    <x:String x:Key="IconHome">&#xe88a;</x:String>
+    <x:String x:Key="IconHistory">&#xe889;</x:String>
+    <x:String x:Key="IconFolder">&#xe2c7;</x:String>
+    <x:String x:Key="IconFolderZip">&#xeb2c;</x:String>
+    <x:String x:Key="IconSettings">&#xe8b8;</x:String>
+    <x:String x:Key="IconFileOpen">&#xeaf3;</x:String>
+    <x:String x:Key="IconArticle">&#xef42;</x:String>
+    <x:String x:Key="IconDescription">&#xe873;</x:String>
+    <x:String x:Key="IconInsertDriveFile">&#xe24d;</x:String>
+    <x:String x:Key="IconImage">&#xe3f4;</x:String>
+    <x:String x:Key="IconCode">&#xe86f;</x:String>
+    <x:String x:Key="IconTableChart">&#xe265;</x:String>
+    <x:String x:Key="IconSlideshow">&#xe41b;</x:String>
+    <x:String x:Key="IconPictureAsPdf">&#xe415;</x:String>
+    <x:String x:Key="IconArchive">&#xe149;</x:String>
+    <x:String x:Key="IconDelete">&#xe872;</x:String>
+    <x:String x:Key="IconEdit">&#xe3c9;</x:String>
+    <x:String x:Key="IconFavorite">&#xe87d;</x:String>
+    <x:String x:Key="IconSearch">&#xe8b6;</x:String>
+    <x:String x:Key="IconAdd">&#xe145;</x:String>
+    <x:String x:Key="IconClose">&#xe5cd;</x:String>
+    <x:String x:Key="IconArrowBack">&#xe5c4;</x:String>
+    <x:String x:Key="IconChevronRight">&#xe5cc;</x:String>
+    <x:String x:Key="IconChevronLeft">&#xe5cb;</x:String>
+    <x:String x:Key="IconMoreVert">&#xe5d4;</x:String>
+    <x:String x:Key="IconInfo">&#xe88e;</x:String>
+    <x:String x:Key="IconError">&#xe000;</x:String>
+    <x:String x:Key="IconLightMode">&#xe518;</x:String>
+    <x:String x:Key="IconDarkMode">&#xe51c;</x:String>
+    <x:String x:Key="IconLanguage">&#xe894;</x:String>
+    <x:String x:Key="IconCached">&#xe86a;</x:String>
+    <x:String x:Key="IconStorage">&#xe1db;</x:String>
+    <x:String x:Key="IconUnfoldMore">&#xe5d7;</x:String>
+    <x:String x:Key="IconUnfoldLess">&#xe5d6;</x:String>
+
+</ResourceDictionary>

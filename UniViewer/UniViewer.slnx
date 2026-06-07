@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UniViewer.Application/UniViewer.Application.csproj" />
+    <Project Path="src/UniViewer.Domain/UniViewer.Domain.csproj" />
+    <Project Path="src/UniViewer.Infrastructure/UniViewer.Infrastructure.csproj" />
+    <Project Path="src/UniViewer.Presentation/UniViewer.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UniViewer.Tests/UniViewer.Tests.csproj" />
+  </Folder>
+</Solution>

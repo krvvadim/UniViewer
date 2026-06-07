@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+  <title>DjVu Viewer</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0;
+      background: #1c1c1e; color: #f0f0f0;
+      font-family: -apple-system, Roboto, sans-serif;
+      height: 100%; overflow-x: hidden;
+    }
+    #toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: #2a2a2c;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    #toolbar button {
+      background: #444; color: #f0f0f0;
+      border: 0; padding: 8px 14px; border-radius: 6px;
+      font-size: 14px; min-width: 64px;
+    }
+    #toolbar button:disabled { opacity: 0.35; }
+    #toolbar button:active { background: #5a5a5e; }
+    #pageInfo { font-size: 14px; min-width: 80px; text-align: center; }
+    #viewport { padding: 12px; display: flex; justify-content: center; }
+    canvas {
+      background: #fff;
+      max-width: 100%; height: auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.6);
+    }
+    #status {
+      position: fixed; inset: 56px 0 0 0;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 24px;
+      font-size: 14px; color: #aaa;
+      pointer-events: none;
+    }
+    #status.error { color: #ff7070; }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <button id="prev" disabled>‹</button>
+    <span id="pageInfo">…</span>
+    <button id="next" disabled>›</button>
+  </div>
+  <div id="viewport">
+    <canvas id="page" width="1" height="1" style="display:none"></canvas>
+  </div>
+  <div id="status">Loading djvu.js…</div>
+
+  <script src="_framework/hybridwebview.js"></script>
+  <script src="djvu.js"></script>
+  <script>
+    (function () {
+      var doc = null, currentPage = 1, total = 0, rendering = false;
+      var canvas = document.getElementById('page');
+      var ctx = canvas.getContext('2d');
+      var statusEl = document.getElementById('status');
+      var pageInfo = document.getElementById('pageInfo');
+      var prevBtn = document.getElementById('prev');
+      var nextBtn = document.getElementById('next');
+
+      function setStatus(text, isError) {
+        statusEl.textContent = text || '';
+        statusEl.style.display = text ? '' : 'none';
+        statusEl.className = isError ? 'error' : '';
+      }
+
+      function updateToolbar() {
+        pageInfo.textContent = total > 0 ? currentPage + ' / ' + total : '…';
+        prevBtn.disabled = rendering || currentPage <= 1;
+        nextBtn.disabled = rendering || currentPage >= total;
+      }
+
+      async function renderPage(num) {
+        if (!doc || rendering) return;
+        rendering = true;
+        updateToolbar();
+        try {
+          var page = await doc.getPage(num);
+          var img = page.getImageData();
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.putImageData(img, 0, 0);
+          canvas.style.display = '';
+          setStatus(null);
+        } catch (e) {
+          setStatus('Page ' + num + ' error: ' + (e && e.message || e), true);
+        } finally {
+          rendering = false;
+          updateToolbar();
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentPage > 1) { currentPage--; renderPage(currentPage); }
+      });
+      nextBtn.addEventListener('click', function () {
+        if (currentPage < total) { currentPage++; renderPage(currentPage); }
+      });
+
+      // Receives base64 chunks from .NET via HybridWebView bridge.
+      window.loadDjVuFromBase64 = async function (base64) {
+        try {
+          setStatus('Decoding DjVu (' + Math.round(base64.length * 0.75 / 1024) + ' kB)…');
+          var bin = atob(base64);
+          var len = bin.length;
+          var bytes = new Uint8Array(len);
+          for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+          doc = new DjVu.Document(bytes.buffer);
+          total = doc.pages.length;
+          currentPage = 1;
+          updateToolbar();
+          await renderPage(1);
+        } catch (e) {
+          setStatus('Failed to open: ' + (e && e.message || e), true);
+        }
+      };
+
+      // Signal .NET that the page is ready; .NET responds by calling loadDjVuFromBase64.
+      // The HybridWebView JS bridge is injected by MAUI; on first paint it may
+      // not be in `window` yet, so poll briefly before giving up.
+      function notifyReady(attempt) {
+        attempt = attempt || 0;
+        if (window.HybridWebView && typeof window.HybridWebView.SendRawMessage === 'function') {
+          window.HybridWebView.SendRawMessage('ready');
+        } else if (attempt < 50) {
+          setTimeout(function () { notifyReady(attempt + 1); }, 100);
+        } else {
+          setStatus('HybridWebView bridge not available.', true);
+        }
+      }
+
+      if (typeof DjVu === 'undefined') {
+        setStatus('djvu.js failed to load.', true);
+      } else {
+        if (document.readyState === 'complete') notifyReady(0);
+        else window.addEventListener('load', function () { notifyReady(0); });
+      }
+    })();
+  </script>
+</body>
+</html>

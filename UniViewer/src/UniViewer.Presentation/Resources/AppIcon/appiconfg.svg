@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#ffffff" fill-rule="evenodd" d="M 148 96 H 342 Q 360 96 360 114 V 350 Q 360 368 342 368 H 148 Q 130 368 130 350 V 114 Q 130 96 148 96 Z M 245 130 A 58 58 0 1 0 245 246 A 58 58 0 1 0 245 130 Z M 245 150 A 38 38 0 1 0 245 226 A 38 38 0 1 0 245 150 Z M 245 174 A 14 14 0 1 0 245 202 A 14 14 0 1 0 245 174 Z M 168 268 H 322 V 290 H 168 Z M 168 308 H 290 V 330 H 168 Z" />
+</svg>
